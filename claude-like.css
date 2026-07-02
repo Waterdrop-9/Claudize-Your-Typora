@@ -6,6 +6,18 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Claude Body Zero";
+    src:
+        local("JetBrains Mono"),
+        local("JetBrains Mono Regular"),
+        local("JetBrainsMono-Regular");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0030;
+}
+
 :root {
     --side-bar-bg-color: #f5f2ec;
     --control-text-color: #72695e;
@@ -39,6 +51,7 @@
     --quote-text-color: #625950;
     --table-alt-color: #f8f3ec;
     --font-body: "Anthropic Serif", Georgia, "Times New Roman", "Claude Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", serif;
+    --font-body-zero: "Claude Body Zero", var(--font-body);
     --font-ui: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
     --font-mono: Menlo, Monaco, "SF Mono", Consolas, "Sarasa Mono SC", "Cascadia Code", monospace;
     --table-border-strong-color: #cbb9a6;
@@ -81,6 +94,7 @@ body {
 }
 
 #write {
+    font-family: var(--font-body-zero);
     max-width: 780px;
     margin: 0 auto;
     padding: 32px 32px 104px;
@@ -369,6 +383,21 @@ table th strong {
     color: var(--heading-color);
 }
 
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6,
+#write strong,
+#write b,
+#write table th,
+#write table td,
+#write table th strong,
+#write table td strong {
+    font-family: var(--font-body-zero);
+}
+
 .CodeMirror-lines {
     padding-left: 0;
 }
@@ -404,11 +433,27 @@ table th strong {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+#write :not(.md-fences) > code,
+#write :not(.md-fences) > tt {
+    white-space: nowrap;
+}
+
+#write table code,
+#write table tt {
+    white-space: normal;
+}
+
 .md-inline-math,
 .md-inline-math .MathJax,
 .md-inline-math .MathJax_SVG,
 .md-inline-math mjx-container {
     font-size: 1.08em !important;
+}
+
+.md-inline-math {
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: baseline;
 }
 
 .md-fences pre,
@@ -459,7 +504,6 @@ table th strong {
 .md-fences .cm-comment,
 .cm-s-inner .cm-comment {
     color: var(--code-muted-color) !important;
-    font-style: italic;
 }
 
 .md-fences .cm-keyword,
